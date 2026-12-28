@@ -24,7 +24,7 @@ answers SCAN with zebra+apple, MEMORY USAGE 1536, EXPIRETIME), verifies the
 grid (2 rows, sorted, Load enabled), selects row 0, clicks Load, verifies the
 new tab contains the fake GET value, closes its tab, toggles the panel away.
 
-## Expected PASS list (13)
+## Expected PASS list (13) — validated 2026-12-28, ALL PASS
 
 - seeded RedisPlugin.ini with fake server address
 - menu 'About' present / menu 'Open settings file' present (2)
