@@ -91,8 +91,6 @@ static void cmdOpenSettingsFile() {
     if (path) npp(NPPM_DOOPEN, 0, (intptr_t)path.UTF8String);
 }
 
-static void noopSeparator() {}
-
 // ── plugin exports ──────────────────────────────────────────────────────────
 
 extern "C" {
@@ -109,7 +107,7 @@ NPP_EXPORT FuncItem *getFuncsArray(int *count) {
         funcItem[i]._pShKey = nullptr;
     };
     setItem(0, "Show dialog", &cmdShowDialog);
-    setItem(1, "-", &noopSeparator);
+    setItem(1, "-", nullptr);  // separator: the host requires _pFunc == NULL
     setItem(2, "About", &cmdAbout);
     setItem(3, "Open settings file", &cmdOpenSettingsFile);
     *count = NB_FUNC;
